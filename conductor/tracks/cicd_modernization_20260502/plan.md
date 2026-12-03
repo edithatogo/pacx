@@ -336,3 +336,7 @@ Any phase that fails review:
 ## Current API compatibility repair — 3 December 2026
 
 - [~] Issue #16, lockfile parent #19: actual [API compatibility job 144282585860](https://github.com/edithatogo/pacx/actions/runs/47114743972/job/144282585860) built both interfaces in Debug but failed because the configured local tool command was absent; no baseline DLL exists in the tracked tree. Replace the broken invocation with existing Microsoft.DotNet.ApiCompat.Task 10.0.203, build exact independent receiving-base and candidate Release assemblies under locked restore, and exercise compatible and deliberately removed-public-member controls. No new runtime dependency, binary admission, suppression or native operation. Preserve failure receipt; require hosted positive and negative evidence and full receiving checks before closure.
+
+### API compatibility GREEN receipt
+
+- [x] Bounded repair [#20](https://github.com/edithatogo/pacx/pull/20), exact `ec3c01920650649120d13275db6980b93bb97736`, [run 47115567476](https://github.com/edithatogo/pacx/actions/runs/47115567476). Actual Release interfaces passed net10.0 and net11.0 compatibility against independent base `a91f134731e46e622272fb8c1c65b15190755a17`, using locked restore and existing ApiCompat.Task 10.0.203. Synthetic compatible assembly passed; removal of IControl.RetainedMember produced CP0002 as expected. No baseline binary, new dependency, gate bypass or suppression. Retain the #19 API failure. Normal receiving requalification and any intentional breaking-change approval remain mandatory.
