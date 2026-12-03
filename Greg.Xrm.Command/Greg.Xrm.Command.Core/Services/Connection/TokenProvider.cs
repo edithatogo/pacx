@@ -18,7 +18,9 @@ namespace Greg.Xrm.Command.Services.Connection
 
 		public async Task<string?> GetTokenAsync(string resource, CancellationToken cancellationToken = default)
 		{
-			var connectionString = await this.organizationServiceRepository.GetConnectionStringAsync().ConfigureAwait(false);
+			cancellationToken.ThrowIfCancellationRequested();
+			var connectionString = await this.organizationServiceRepository.GetConnectionStringAsync(cancellationToken: cancellationToken).ConfigureAwait(false);
+			cancellationToken.ThrowIfCancellationRequested();
 			if (string.IsNullOrEmpty(connectionString)) return null;
 
 			var parts = connectionString.Split(';')
