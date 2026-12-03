@@ -126,11 +126,11 @@
       },
       "System.Security.Cryptography.Xml": {
         "type": "Direct",
-        "requested": "[10.0.6, )",
-        "resolved": "10.0.6",
-        "contentHash": "71yFkEElPZKZ9jbZQTe1CWeHYXEtnCXwZnHnfeA8pP47tCXBUoWk+6zSIZ7RXO90nZjXgPNil6BFGWb1OBqA5w==",
+        "requested": "[10.0.13, )",
+        "resolved": "10.0.13",
+        "contentHash": "v6/GHhLaHkuN/ISgbKzBeyC7TP7S6Qm/dVyKA+p0ay9nlJyLif+spozjAGclY/FRIv2TC+KNQCo7dSNmupvWtQ==",
         "dependencies": {
-          "System.Security.Cryptography.Pkcs": "10.0.6"
+          "System.Security.Cryptography.Pkcs": "10.0.13"
         }
       },
       "System.ServiceModel.Http": {
@@ -344,14 +344,6 @@
           "Microsoft.Extensions.Options": "3.1.8"
         }
       },
-      "Microsoft.Extensions.Logging.Abstractions": {
-        "type": "Transitive",
-        "resolved": "10.0.6",
-        "contentHash": "1YgBO3wAy0dlpQyVTKWBSPND/t0yZHsvd3shGpbeEwH8JSb2hnFI2pNFrOOUi/stsp+T/dqwqmRIGh47ibo9bw==",
-        "dependencies": {
-          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.6"
-        }
-      },
       "Microsoft.Extensions.Logging.Configuration": {
         "type": "Transitive",
         "resolved": "10.0.6",
@@ -430,6 +422,11 @@
           "Microsoft.Identity.Client": "4.66.1",
           "System.Security.Cryptography.ProtectedData": "4.5.0"
         }
+      },
+      "Microsoft.Identity.Client.NativeInterop": {
+        "type": "Transitive",
+        "resolved": "0.16.2",
+        "contentHash": "hBPb/EjS3PNN+5B3a3PzVHBGb/RWRKY+q+Ib0D40NtdiZekkIApdOcjuJa31h5gVQGuyEkBIi6/PiG1ioqncjQ=="
       },
       "Microsoft.IdentityModel.Abstractions": {
         "type": "Transitive",
@@ -550,8 +547,8 @@
       },
       "System.Security.Cryptography.Pkcs": {
         "type": "Transitive",
-        "resolved": "10.0.6",
-        "contentHash": "88tquaGJ1htm4DHWS6x9jwER7sFET2SVRN7HqO1FYZwE0diDcUmz0ajhVa8ZD2HGhDJBueSPjP/gqyP3gXtT2A=="
+        "resolved": "10.0.13",
+        "contentHash": "a+EovgC1fBnwdlQ6cn3j4JFBfKqiFaFvoAhjisOoSvazLAcIznaBzPQP0oYnvccmeXfqUH1KebVZOxSeH6rMaw=="
       },
       "System.Security.Permissions": {
         "type": "Transitive",
@@ -581,6 +578,7 @@
           "Microsoft.Extensions.Hosting": "[10.0.6, )",
           "Microsoft.Extensions.Logging.Console": "[10.0.6, )",
           "Microsoft.Identity.Client": "[4.66.1, )",
+          "Microsoft.Identity.Client.Broker": "[4.66.1, )",
           "Microsoft.PowerFx.Core": "[1.8.1, )",
           "Microsoft.PowerPlatform.Dataverse.Client": "[1.2.10, )",
           "ModelContextProtocol": "[1.2.0, )",
@@ -591,7 +589,7 @@
           "System.ComponentModel.Annotations": "[5.0.0, )",
           "System.IO.Packaging": "[10.0.6, )",
           "System.Reflection.MetadataLoadContext": "[10.0.6, )",
-          "System.Security.Cryptography.Xml": "[10.0.6, )",
+          "System.Security.Cryptography.Xml": "[10.0.13, )",
           "System.ServiceModel.Http": "[10.0.652802, )",
           "System.ServiceModel.Primitives": "[10.0.652802, )",
           "YamlDotNet": "[16.3.0, )"
@@ -606,7 +604,7 @@
           "Microsoft.PowerPlatform.Dataverse.Client": "[1.2.10, )",
           "System.ComponentModel.Annotations": "[5.0.0, )",
           "System.Security.Cryptography.ProtectedData": "[10.0.6, )",
-          "System.Security.Cryptography.Xml": "[10.0.6, )",
+          "System.Security.Cryptography.Xml": "[10.0.13, )",
           "System.ServiceModel.Http": "[10.0.652802, )",
           "System.ServiceModel.Primitives": "[10.0.652802, )"
         }
@@ -655,6 +653,15 @@
           "Microsoft.Extensions.Options": "10.0.6"
         }
       },
+      "Microsoft.Extensions.Logging.Abstractions": {
+        "type": "CentralTransitive",
+        "requested": "[10.0.6, )",
+        "resolved": "10.0.6",
+        "contentHash": "1YgBO3wAy0dlpQyVTKWBSPND/t0yZHsvd3shGpbeEwH8JSb2hnFI2pNFrOOUi/stsp+T/dqwqmRIGh47ibo9bw==",
+        "dependencies": {
+          "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.6"
+        }
+      },
       "Microsoft.Extensions.Logging.Debug": {
         "type": "CentralTransitive",
         "requested": "[10.0.6, )",
@@ -673,6 +680,16 @@
         "contentHash": "mE+m3pZ7zSKocSubKXxwZcUrCzLflC86IdLxrVjS8tialy0b1L+aECBqRBC/ykcPlB4y7skg49TaTiA+O2UfDw==",
         "dependencies": {
           "Microsoft.IdentityModel.Abstractions": "6.35.0"
+        }
+      },
+      "Microsoft.Identity.Client.Broker": {
+        "type": "CentralTransitive",
+        "requested": "[4.66.1, )",
+        "resolved": "4.66.1",
+        "contentHash": "UN4Lfw7n4SmSuSflZXIlDx04DGEXUvPNjJhyGv5VWMmP8qsh6n1IbCxFwGuYNyfxnzCxALeictVV7Tmdcw0wvw==",
+        "dependencies": {
+          "Microsoft.Identity.Client": "4.66.1",
+          "Microsoft.Identity.Client.NativeInterop": "0.16.2"
         }
       },
       "Microsoft.PowerFx.Core": {
@@ -852,11 +869,11 @@
       },
       "System.Security.Cryptography.Xml": {
         "type": "Direct",
-        "requested": "[10.0.6, )",
-        "resolved": "10.0.6",
-        "contentHash": "71yFkEElPZKZ9jbZQTe1CWeHYXEtnCXwZnHnfeA8pP47tCXBUoWk+6zSIZ7RXO90nZjXgPNil6BFGWb1OBqA5w==",
+        "requested": "[10.0.13, )",
+        "resolved": "10.0.13",
+        "contentHash": "v6/GHhLaHkuN/ISgbKzBeyC7TP7S6Qm/dVyKA+p0ay9nlJyLif+spozjAGclY/FRIv2TC+KNQCo7dSNmupvWtQ==",
         "dependencies": {
-          "System.Security.Cryptography.Pkcs": "10.0.6"
+          "System.Security.Cryptography.Pkcs": "10.0.13"
         }
       },
       "System.ServiceModel.Http": {
@@ -1050,6 +1067,11 @@
           "System.Security.Cryptography.ProtectedData": "4.5.0"
         }
       },
+      "Microsoft.Identity.Client.NativeInterop": {
+        "type": "Transitive",
+        "resolved": "0.16.2",
+        "contentHash": "hBPb/EjS3PNN+5B3a3PzVHBGb/RWRKY+q+Ib0D40NtdiZekkIApdOcjuJa31h5gVQGuyEkBIi6/PiG1ioqncjQ=="
+      },
       "Microsoft.IdentityModel.Abstractions": {
         "type": "Transitive",
         "resolved": "6.35.0",
@@ -1163,8 +1185,8 @@
       },
       "System.Security.Cryptography.Pkcs": {
         "type": "Transitive",
-        "resolved": "10.0.6",
-        "contentHash": "88tquaGJ1htm4DHWS6x9jwER7sFET2SVRN7HqO1FYZwE0diDcUmz0ajhVa8ZD2HGhDJBueSPjP/gqyP3gXtT2A=="
+        "resolved": "10.0.13",
+        "contentHash": "a+EovgC1fBnwdlQ6cn3j4JFBfKqiFaFvoAhjisOoSvazLAcIznaBzPQP0oYnvccmeXfqUH1KebVZOxSeH6rMaw=="
       },
       "System.Security.Permissions": {
         "type": "Transitive",
@@ -1193,6 +1215,7 @@
           "Microsoft.Extensions.Hosting": "[10.0.6, )",
           "Microsoft.Extensions.Logging.Console": "[10.0.6, )",
           "Microsoft.Identity.Client": "[4.66.1, )",
+          "Microsoft.Identity.Client.Broker": "[4.66.1, )",
           "Microsoft.PowerFx.Core": "[1.8.1, )",
           "Microsoft.PowerPlatform.Dataverse.Client": "[1.2.10, )",
           "ModelContextProtocol": "[1.2.0, )",
@@ -1202,7 +1225,7 @@
           "Spectre.Console": "[0.55.2, )",
           "System.IO.Packaging": "[10.0.6, )",
           "System.Reflection.MetadataLoadContext": "[10.0.6, )",
-          "System.Security.Cryptography.Xml": "[10.0.6, )",
+          "System.Security.Cryptography.Xml": "[10.0.13, )",
           "System.ServiceModel.Http": "[10.0.652802, )",
           "System.ServiceModel.Primitives": "[10.0.652802, )",
           "YamlDotNet": "[16.3.0, )"
@@ -1215,7 +1238,7 @@
           "ClosedXML": "[0.105.0, )",
           "Microsoft.PowerPlatform.Dataverse.Client": "[1.2.10, )",
           "System.Security.Cryptography.ProtectedData": "[10.0.6, )",
-          "System.Security.Cryptography.Xml": "[10.0.6, )",
+          "System.Security.Cryptography.Xml": "[10.0.13, )",
           "System.ServiceModel.Http": "[10.0.652802, )",
           "System.ServiceModel.Primitives": "[10.0.652802, )"
         }
@@ -1269,6 +1292,16 @@
         "contentHash": "mE+m3pZ7zSKocSubKXxwZcUrCzLflC86IdLxrVjS8tialy0b1L+aECBqRBC/ykcPlB4y7skg49TaTiA+O2UfDw==",
         "dependencies": {
           "Microsoft.IdentityModel.Abstractions": "6.35.0"
+        }
+      },
+      "Microsoft.Identity.Client.Broker": {
+        "type": "CentralTransitive",
+        "requested": "[4.66.1, )",
+        "resolved": "4.66.1",
+        "contentHash": "UN4Lfw7n4SmSuSflZXIlDx04DGEXUvPNjJhyGv5VWMmP8qsh6n1IbCxFwGuYNyfxnzCxALeictVV7Tmdcw0wvw==",
+        "dependencies": {
+          "Microsoft.Identity.Client": "4.66.1",
+          "Microsoft.Identity.Client.NativeInterop": "0.16.2"
         }
       },
       "Microsoft.PowerFx.Core": {
