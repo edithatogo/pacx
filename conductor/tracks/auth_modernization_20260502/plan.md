@@ -44,3 +44,7 @@ Any phase that breaks auth: revert, fix, re-verify. Auth failures block all down
 - [x] Candidate scope construction tests passed on both exact Windows SDK legs of [PR #15, run 47110314785](https://github.com/edithatogo/pacx/actions/runs/47110314785), two tests per leg at `8041d2bdfd569cccc89722a3b393c6dc90a8ad38`. This is not fallback or native token evidence.
 - [ ] Address open review findings: empty account cache, cancellation propagation, fixed redacted diagnostics and broker compatibility with [issue #2](https://github.com/edithatogo/pacx/issues/2). Verify behavior with synthetic tests and review; do not broaden authentication or weaken token policy.
 - [ ] Separately authorised read-only smoke on an approved non-production target; verify management resource, supported token scheme, bounded flow-list result and no mutation. Do not retain tokens, device codes, profiles or raw payloads in Git. Phases 2–4 retain their original scope and are not closed by this evidence.
+
+### Review remediation in progress
+
+- [~] Issue #16: reproduce pre-cancelled and forwarded cancellation at the existing provider boundary using strict synthetic repository doubles; no network calls. Require actual RED before source repair. Then verify cancellation in all fallback stages, empty-cache behavior and redacted diagnostics with bounded synthetic controls. Preserve WAM issue #2 and require separate native acceptance. Do not replace the existing provider or close the original phases.
