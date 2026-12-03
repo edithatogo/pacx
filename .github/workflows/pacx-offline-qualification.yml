@@ -9,6 +9,11 @@ on:
       - 'global.json'
       - 'Greg.Xrm.Command/global.json'
   workflow_dispatch:
+    inputs:
+      base_sha:
+        description: Independently selected existing receiving base commit
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -31,7 +36,7 @@ jobs:
       DOTNET_CLI_TELEMETRY_OPTOUT: '1'
       DOTNET_NOLOGO: '1'
       EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
-      EXPECTED_BASE: ${{ github.event.pull_request.base.sha || github.sha }}
+      EXPECTED_BASE: ${{ github.event.pull_request.base.sha || inputs.base_sha }}
       EXPECTED_SDK: ${{ matrix.sdk }}
       TARGET_FRAMEWORK: ${{ matrix.framework }}
     steps:
@@ -45,7 +50,7 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          if ($env:EXPECTED_HEAD -cnotmatch '^[0-9a-f]{40}$' -or $env:EXPECTED_BASE -cnotmatch '^[0-9a-f]{40}$') {
+          if ($env:EXPECTED_HEAD -cnotmatch '^[0-9a-f]{40}$' -or $env:EXPECTED_BASE -cnotmatch '^[0-9a-f]{40}$' -or $env:EXPECTED_BASE -ceq $env:EXPECTED_HEAD) {
             throw 'Invalid candidate identity.'
           }
           $head = git rev-parse HEAD
@@ -99,10 +104,21 @@ jobs:
               if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
             }
             $assembly = "Greg.Xrm.Command/Greg.Xrm.Command.Core.TestSuite/bin/Release/$env:TARGET_FRAMEWORK/Greg.Xrm.Command.Core.TestSuite.dll"
-            # The retained tests exercise pure scope construction only.
+            # These tests use pure scope construction and synthetic repository doubles.
             # Do not invoke the CLI bootstrapper or authenticated integration tests.
-            dotnet exec $assembly --filter 'FullyQualifiedName~Greg.Xrm.Command.Services.Connection.TokenProviderTests' --minimum-expected-tests 2
-            if ($LASTEXITCODE -ne 0) { throw 'Offline scope tests failed.' }
+            dotnet exec $assembly --filter 'FullyQualifiedName~Greg.Xrm.Command.Services.Connection.TokenProviderTests' --minimum-expected-tests 4
+            if ($LASTEXITCODE -ne 0) { throw 'Offline token-provider tests failed.' }
+            # A miss must fail for zero selected tests, not for an invalid argument.
+            $nativePreference = $PSNativeCommandUseErrorActionPreference
+            try {
+              $PSNativeCommandUseErrorActionPreference = $false
+              dotnet exec $assembly --filter 'FullyQualifiedName=Greg.Xrm.Command.Services.Connection.TokenProviderTests.NoSuchQualificationTest' --minimum-expected-tests 1
+              $negativeExit = $LASTEXITCODE
+            } finally {
+              $PSNativeCommandUseErrorActionPreference = $nativePreference
+            }
+            if ($negativeExit -notin @(8, 9)) { throw 'Test-selection negative control failed.' }
+            Write-Host "Verified zero-selection refusal: $negativeExit"
             $dll = "Greg.Xrm.Command/Greg.Xrm.Command/bin/Release/$env:TARGET_FRAMEWORK/pacx.dll"
             $identity = [Reflection.AssemblyName]::GetAssemblyName((Resolve-Path -LiteralPath $dll).Path)
             $digest = (Get-FileHash -LiteralPath $dll -Algorithm SHA256).Hash.ToLowerInvariant()
