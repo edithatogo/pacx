@@ -85,6 +85,16 @@ jobs:
             foreach ($project in @($cli, $tests)) {
               dotnet restore $project "-p:TargetFramework=$env:TARGET_FRAMEWORK"
               if ($LASTEXITCODE -ne 0) { throw 'Restore failed.' }
+              # Verify actual resolved libraries, not just the central declaration.
+              $assetsPath = Join-Path (Split-Path -Parent $project) 'obj/project.assets.json'
+              $assets = Get-Content -Raw -LiteralPath $assetsPath | ConvertFrom-Json -AsHashtable
+              foreach ($name in @('System.Security.Cryptography.Xml', 'System.Security.Cryptography.Pkcs')) {
+                $resolved = @($assets.libraries.Keys | Where-Object { $_ -like "$name/*" })
+                if ($resolved.Count -ne 1 -or $resolved[0] -cne "$name/10.0.13") {
+                  throw "Unexpected resolved cryptography package: $name"
+                }
+                Write-Host "Verified restored library: $($resolved[0])"
+              }
               dotnet build $project --configuration Release --framework $env:TARGET_FRAMEWORK --no-restore
               if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
             }
