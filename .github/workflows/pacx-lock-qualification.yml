@@ -1,0 +1,141 @@
+name: PACX lockfile qualification
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/pacx-lock-qualification.yml'
+      - 'Directory.Packages.props'
+      - 'Greg.Xrm.Command/**/packages.lock.json'
+      - 'Greg.Xrm.Command/**/*.csproj'
+      - 'Greg.Xrm.Command/Directory.Build.props'
+      - 'global.json'
+      - 'Greg.Xrm.Command/global.json'
+  workflow_dispatch:
+    inputs:
+      base_sha:
+        description: Independently selected existing receiving base commit
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  lock-candidate:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    name: Generate and verify tracked NuGet locks
+    runs-on: windows-latest
+    timeout-minutes: 40
+    env:
+      EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+      EXPECTED_BASE: ${{ github.event.pull_request.base.sha || inputs.base_sha }}
+      EXPECTED_SDK: '11.0.100-rc.2.26504.105'
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_NOLOGO: '1'
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.2.2
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
+        with:
+          dotnet-version: '11.0.100-rc.2.26504.105'
+          cache: false
+      - name: Regenerate existing locks and replay locked restores
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:EXPECTED_HEAD -cnotmatch '^[0-9a-f]{40}$' -or
+              $env:EXPECTED_BASE -cnotmatch '^[0-9a-f]{40}$' -or
+              $env:EXPECTED_BASE -ceq $env:EXPECTED_HEAD) {
+            throw 'An independent base and exact candidate are required.'
+          }
+          $head = git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or $head -cne $env:EXPECTED_HEAD) { throw 'Candidate identity mismatch.' }
+          git merge-base --is-ancestor $env:EXPECTED_BASE $head
+          if ($LASTEXITCODE -ne 0) { throw 'Receiving base is absent.' }
+          $tree = git rev-parse 'HEAD^{tree}'
+          if ($LASTEXITCODE -ne 0) { throw 'Candidate tree unavailable.' }
+          Write-Host "LOCK_SOURCE $head $tree"
+          Remove-Item Env:MSBuildSDKsPath -ErrorAction SilentlyContinue
+          $originals = @{}
+          foreach ($name in @('global.json', 'Greg.Xrm.Command/global.json')) {
+            $file = (Resolve-Path -LiteralPath $name).Path
+            $originals[$file] = [IO.File]::ReadAllBytes($file)
+          }
+          $locks = @(git ls-files -- ':(glob)Greg.Xrm.Command/**/packages.lock.json')
+          if ($LASTEXITCODE -ne 0 -or $locks.Count -eq 0) { throw 'Tracked lock inventory unavailable.' }
+          $projects = @()
+          foreach ($lock in $locks) {
+            if ($lock -cnotmatch '^Greg\.Xrm\.Command/[A-Za-z0-9_./-]+/packages\.lock\.json$' -or
+                $lock -match '(?:^|/)\.\.(?:/|$)') { throw 'Unexpected lock path.' }
+            $directory = Split-Path -Parent $lock
+            $project = @(Get-ChildItem -LiteralPath $directory -Filter '*.csproj' -File)
+            if ($project.Count -ne 1) { throw 'Ambiguous lock ownership.' }
+            $projects += $project[0].FullName
+          }
+          try {
+            $sdkJson = @{ sdk = @{ version = $env:EXPECTED_SDK; rollForward = 'disable'; allowPrerelease = $true } } | ConvertTo-Json -Depth 3
+            foreach ($file in $originals.Keys) { [IO.File]::WriteAllText($file, $sdkJson) }
+            $actual = dotnet --version
+            if ($LASTEXITCODE -ne 0 -or $actual -cne $env:EXPECTED_SDK) { throw 'Root SDK mismatch.' }
+            Push-Location Greg.Xrm.Command
+            try {
+              $actual = dotnet --version
+              if ($LASTEXITCODE -ne 0 -or $actual -cne $env:EXPECTED_SDK) { throw 'Nested SDK mismatch.' }
+            } finally { Pop-Location }
+            # Restore the actual owning projects, including those outside the solution.
+            # The existing explicitly unlocked test project is not a lock owner.
+            foreach ($project in $projects) {
+              dotnet restore $project --force-evaluate
+              if ($LASTEXITCODE -ne 0) { throw 'Candidate lock restore failed.' }
+            }
+            $digests = @{}
+            $utf8 = [Text.UTF8Encoding]::new($false)
+            foreach ($lock in $locks) {
+              $full = (Resolve-Path -LiteralPath $lock).Path
+              $lockText = [IO.File]::ReadAllText($full).Replace("`r`n", "`n")
+              [IO.File]::WriteAllText($full, $lockText, $utf8)
+              $doc = $lockText | ConvertFrom-Json -AsHashtable
+              if (-not $doc.Contains('version') -or -not $doc.Contains('dependencies')) { throw 'Invalid generated lock.' }
+              $digests[$lock] = (Get-FileHash -LiteralPath $full -Algorithm SHA256).Hash
+            }
+            foreach ($project in $projects) {
+              dotnet restore $project --locked-mode
+              if ($LASTEXITCODE -ne 0) { throw 'Locked replay failed.' }
+            }
+            foreach ($lock in $locks) {
+              if ((Get-FileHash -LiteralPath $lock -Algorithm SHA256).Hash -cne $digests[$lock]) {
+                throw 'Locked replay changed the generated bytes.'
+              }
+            }
+          } finally {
+            foreach ($file in $originals.Keys) { [IO.File]::WriteAllBytes($file, $originals[$file]) }
+          }
+          $changed = @(git diff --name-only)
+          if ($LASTEXITCODE -ne 0 -or @($changed | Where-Object { $_ -cnotin $locks }).Count -ne 0) {
+            throw 'Unexpected generated source change.'
+          }
+          $untracked = @(git ls-files --others --exclude-standard -- ':(glob)**/packages.lock.json')
+          if ($LASTEXITCODE -ne 0 -or $untracked.Count -ne 0) { throw 'Unexpected new lock ownership.' }
+          $totalBytes = 0
+          foreach ($lock in $locks) {
+            $totalBytes += (Get-Item -LiteralPath $lock).Length
+          }
+          if ($totalBytes -gt 3145728) { throw 'Lock receipt exceeds the bounded source transport.' }
+          # Only generated public dependency locks are retained, not packages,
+          # native exports, credentials, project assets, or binary artifacts.
+          foreach ($lock in $locks) {
+            $bytes = [IO.File]::ReadAllBytes((Resolve-Path -LiteralPath $lock).Path)
+            $blob = git hash-object --no-filters $lock
+            if ($LASTEXITCODE -ne 0 -or $blob -cnotmatch '^[0-9a-f]{40}$') { throw 'Lock blob identity unavailable.' }
+            $encoded = [Convert]::ToBase64String($bytes)
+            Write-Host "LOCK_BEGIN $lock $blob $($digests[$lock].ToLowerInvariant()) $($bytes.Length)"
+            for ($offset = 0; $offset -lt $encoded.Length; $offset += 6000) {
+              $length = [Math]::Min(6000, $encoded.Length - $offset)
+              Write-Host "LOCK_DATA $($encoded.Substring($offset, $length))"
+            }
+            Write-Host 'LOCK_END'
+          }
+          Write-Host "LOCK_COMPLETE $($locks.Count) $totalBytes"
