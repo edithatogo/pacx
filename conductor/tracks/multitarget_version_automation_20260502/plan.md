@@ -170,3 +170,9 @@ If multi-targeting causes build failures:
 2. Revert csproj changes — return to single TFM
 3. Document the blocker in an ADR
 4. Re-attempt after the blocker is resolved
+
+## Current exact-SDK qualification — 3 December 2026
+
+- [~] [Issue #16](https://github.com/edithatogo/pacx/issues/16), [PR #14](https://github.com/edithatogo/pacx/pull/14): isolated Windows qualification uses exact .NET 10.0.402/net10.0 and .NET 11.0.100-rc.2.26504.105/net11.0, with temporary exact root/nested SDK selection. The working source pins are unchanged; this does not replace the existing full CI matrix.
+- [x] [PR #15, run 47110314785](https://github.com/edithatogo/pacx/actions/runs/47110314785) at `8041d2bdfd569cccc89722a3b393c6dc90a8ad38`: both CLI and test projects restored and built on Windows; both legs passed two filtered scope tests, zero failed/skipped. Actual restored Xml/Pkcs 10.0.13 verified. The earlier failed restore on #14 remains retained.
+- [ ] Require independent receiving-base identity for manual dispatch and a negative test-selection control. Requalify regenerated locks and applicable full tests. Verify CLI command behavior separately. No automatic SDK or package promotion, published artifact or native operation.
