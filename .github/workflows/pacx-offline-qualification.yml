@@ -6,6 +6,8 @@ on:
       - 'Greg.Xrm.Command/Greg.Xrm.Command.Core/Services/Connection/TokenProvider.cs'
       - 'Greg.Xrm.Command/Greg.Xrm.Command.Core.TestSuite/Services/Connection/TokenProviderTests.cs'
       - 'Directory.Packages.props'
+      - 'Greg.Xrm.Command/**/packages.lock.json'
+      - 'Greg.Xrm.Command/Directory.Build.props'
       - 'global.json'
       - 'Greg.Xrm.Command/global.json'
   workflow_dispatch:
