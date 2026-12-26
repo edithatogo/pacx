@@ -39,3 +39,9 @@
 
 ## Phase 7: Mainline Merge
 - [x] Task: Merge the hardening commit directly into `master`.
+
+## Current lockfile reconciliation — 3 December 2026
+
+- [~] Reopen the affected Phase 5 acceptance for [issue #16](https://github.com/edithatogo/pacx/issues/16) / [PR #15](https://github.com/edithatogo/pacx/pull/15). The pre-existing checked-in CLI/Core lock entries resolve Xml/Pkcs 10.0.6, while the central declaration before #15 was 10.0.10. The [candidate hosted run](https://github.com/edithatogo/pacx/actions/runs/47110314785) actually restored 10.0.13 on both SDKs, but did not prove committed lock equality.
+- [ ] Generate lockfiles from genuine restore for the applicable project/framework graph. Review exact transitive changes and integrity hashes, retain explicit TestSuite lock exception as a separate existing policy, and exercise locked restore where required. No fabricated lock hashes, blanket exemptions or declaration-only acceptance.
+- [ ] Retain full receiving checks, coverage and independent review. The two filtered tests per leg are bounded candidate evidence, not full-suite or coverage qualification.

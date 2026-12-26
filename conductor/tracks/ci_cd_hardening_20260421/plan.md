@@ -46,3 +46,11 @@ Phase 1 is complete: the CI workflow cancels superseded runs, skips docs-only ch
 ## Validation
 - [x] Static workflow review completed for CI, reusable build, coverage, CodeQL, docs, mutation, integration, package-release, and release workflows.
 - Local build/test execution is blocked until the .NET 11 preview SDK is installed under the dotnet root used by `Greg.Xrm.Command/dotnet11.ps1`.
+
+## Current isolated qualification continuation — 3 December 2026
+
+[Issue #16](https://github.com/edithatogo/pacx/issues/16) coordinates [#13](https://github.com/edithatogo/pacx/pull/13) → [#14](https://github.com/edithatogo/pacx/pull/14) → [#15](https://github.com/edithatogo/pacx/pull/15). The [exact candidate run](https://github.com/edithatogo/pacx/actions/runs/47110314785) passed two Windows SDK legs with two scope tests each, but is not full CI, authenticated integration, release or receiving-master acceptance.
+
+- [ ] Resolve manual-dispatch ancestry and test selection assurance review; record negative control.
+- [ ] Keep the authenticated Integration workflow out of the isolated candidate route. Retarget to current master only after separately authorised test isolation, full applicable checks and review.
+- [ ] Receive dependency-only prerequisite first through normal protected review, then auth and qualification increments. Retain source/tree/run identities; verify receiving master before pruning any merged unreferenced branches. No gate changes or release.

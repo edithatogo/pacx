@@ -8,6 +8,10 @@ Tracks are organized by implementation priority, not phase order. Dependencies a
 
 ---
 
+## Current bounded continuation — 3 December 2026
+
+- [~] **Bearer authentication and exact Windows SDK qualification** — [issue #16](https://github.com/edithatogo/pacx/issues/16), with PRs [#13](https://github.com/edithatogo/pacx/pull/13), [#14](https://github.com/edithatogo/pacx/pull/14), [#15](https://github.com/edithatogo/pacx/pull/15). Reuses the existing auth modernization, multi-target version automation, CI/CD hardening, security hotfix and code-quality hardening plans; no new competing track. Offline builds and two scope tests per SDK passed on #15. Lock regeneration, unresolved review findings, native read-only smoke, full receiving qualification and pruning remain open. Existing completion claims below describe historical checkpoints, not current qualification of this candidate.
+
 ## Completed Tracks (Verified Implemented)
 
 - [x] **Track: De-fake Stub Executors**
