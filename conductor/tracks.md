@@ -378,3 +378,7 @@ The following commands remain stubbed due to architectural or environment constr
 | `desktop-flow *` | Requires machine-group and flow-session API access (different scope). | `desktop_flow_rpa` |
 | `copilot *` | Topic export/import requires PVA topic metadata parsing logic. | `copilot_studio` |
 | `tabular translation` | Requires BIM metadata localized property mapping (BIM domain). | `tabular_editor` |
+
+## PACX bounded qualification follow-up — 3 December 2026
+
+- [~] [Issue #16](https://github.com/edithatogo/pacx/issues/16): [#18](https://github.com/edithatogo/pacx/pull/18) cancellation RED/GREEN, [#19](https://github.com/edithatogo/pacx/pull/19) genuine generated locks and replay, [#20](https://github.com/edithatogo/pacx/pull/20) API compatibility recovery and exact-SDK replay. All five attached checks passed on #20 source `ec3c01920650649120d13275db6980b93bb97736`; bounded evidence only, not default-branch receiving or native acceptance. Remaining: empty-cache fallback, cancellation within MSAL fallback, redacted exception diagnostics, broker/WAM compatibility, native read-only smoke, review and full protected receiving.

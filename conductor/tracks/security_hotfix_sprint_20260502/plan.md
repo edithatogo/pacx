@@ -56,6 +56,9 @@ Any phase that fails review: revert the change, fix the issue, re-verify, re-run
 - [x] The bounded 10.0.13 candidate restored both resolved packages at that exact version and passed the isolated CLI and scope-test builds on both SDKs in [run 47110314785](https://github.com/edithatogo/pacx/actions/runs/47110314785). No new suppression or audit-as-error relaxation.
 - [ ] Regenerate actual lockfiles for all applicable projects, verify the complete vulnerability inventory and locked restore, address unrelated retained audit gaps and receive dependency-only changes before dependent PRs. Do not claim repository-wide vulnerability clearance from these two focused builds.
 
+### Dependency replay receipt
+
+- [x] Bounded corrected graph restored and replayed without NU19 warnings on [#19 run 47114744933](https://github.com/edithatogo/pacx/actions/runs/47114744933) at `a91f134731e46e622272fb8c1c65b15190755a17`; all 11 committed lock identities matched. Existing Xml/Pkcs 10.0.13 correction and all audit-as-error settings retained. This is not a fresh all-repository vulnerability/rights assessment or protected merge; existing security and review tasks remain active.
 ## Dependency receiving prerequisite — 17 December 2026
 
 - [~] Reconcile issue #16 and PR #15 onto the existing receiving master before the authentication/SDK draft stack. The candidate changes only the central Xml floor, the eleven existing project lock files, the read-only lock qualification workflow and this plan. Authentication source, SDK selection files, audit settings and the existing explicitly unlocked TestSuite policy retain their receiving-base contents.

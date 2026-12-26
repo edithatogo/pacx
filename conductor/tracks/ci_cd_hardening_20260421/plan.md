@@ -54,3 +54,8 @@ Phase 1 is complete: the CI workflow cancels superseded runs, skips docs-only ch
 - [ ] Resolve manual-dispatch ancestry and test selection assurance review; record negative control.
 - [ ] Keep the authenticated Integration workflow out of the isolated candidate route. Retarget to current master only after separately authorised test isolation, full applicable checks and review.
 - [ ] Receive dependency-only prerequisite first through normal protected review, then auth and qualification increments. Retain source/tree/run identities; verify receiving master before pruning any merged unreferenced branches. No gate changes or release.
+
+### Exact SDK and receiving-harness checkpoint
+
+- [x] Bounded test selection proof on #18 `57b99f967a679a6e3a4076a3ddc2c62e80f7d6e7`, run 47113788887: four tests passed on each exact SDK, and zero selected tests were refused with exit 8. Manual dispatch now requires an independent distinct base SHA; manual-dispatch execution itself remains unverified.
+- [x] Reconciled candidate #20 `ec3c01920650649120d13275db6980b93bb97736`: [run 47115567451](https://github.com/edithatogo/pacx/actions/runs/47115567451) passed both exact-SDK Windows legs, four tests per leg with zero failed/skipped and zero-selection refusal. All five attached checks succeeded at that source. Lock/props changes now trigger the existing qualification workflow. Full default-branch CI, independent review, approved native isolation and serial receiving remain separate.
