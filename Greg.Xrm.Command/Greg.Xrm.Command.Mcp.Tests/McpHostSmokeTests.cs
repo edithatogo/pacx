@@ -216,14 +216,15 @@ internal sealed class McpHostProcess : IAsyncDisposable
 			throw new InvalidOperationException("MCP host has not been started.");
 		}
 
-		var readTask = _stdout.ReadLineAsync();
-		var completed = await Task.WhenAny(readTask, Task.Delay(10000));
-		if (completed != readTask)
+		string? line;
+		try
 		{
-			throw new TimeoutException("Timed out waiting for MCP host response.");
+			line = await _stdout.ReadLineAsync().WaitAsync(TimeSpan.FromSeconds(10));
 		}
-
-		var line = await readTask;
+		catch (TimeoutException ex)
+		{
+			throw new TimeoutException("Timed out waiting for MCP host response.", ex);
+		}
 		if (string.IsNullOrWhiteSpace(line))
 		{
 			throw new InvalidOperationException("MCP host returned an empty response.");
