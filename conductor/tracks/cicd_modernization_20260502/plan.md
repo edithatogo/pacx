@@ -332,3 +332,7 @@ Any phase that fails review:
 3. Re-run the phase
 4. Re-run `/conductor-review`
 5. Only proceed if review passes
+
+## Current API compatibility repair — 3 December 2026
+
+- [~] Issue #16, lockfile parent #19: actual [API compatibility job 144282585860](https://github.com/edithatogo/pacx/actions/runs/47114743972/job/144282585860) built both interfaces in Debug but failed because the configured local tool command was absent; no baseline DLL exists in the tracked tree. Replace the broken invocation with existing Microsoft.DotNet.ApiCompat.Task 10.0.203, build exact independent receiving-base and candidate Release assemblies under locked restore, and exercise compatible and deliberately removed-public-member controls. No new runtime dependency, binary admission, suppression or native operation. Preserve failure receipt; require hosted positive and negative evidence and full receiving checks before closure.

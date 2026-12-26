@@ -1,14 +1,5 @@
-# API compatibility baseline
+# API Compatibility Baseline
 
-The pull request workflow builds the interfaces assembly from the exact base
-commit and compares it with the candidate in Release configuration for both
-supported targets, `net10.0` and `net11.0`. The base checkout is disposable;
-there is no committed baseline DLL in this repository.
+The API Compatibility workflow builds the independently supplied, exact pull-request base commit in an isolated worktree. It compares the Release interface assemblies for both supported target frameworks using the existing centrally pinned Microsoft.DotNet.ApiCompat.Task. Restore uses the committed NuGet locks and retains audit-as-error policy.
 
-The workflow installs the pinned official Microsoft.DotNet.ApiCompat.Tool and
-passes the base assembly as `--left` and the candidate as `--right`. Removed
-public APIs and changed parameter names fail the check. Build and audit failures
-also remain failures; no suppression file is generated automatically.
-
-An intentional breaking API change needs explicit review and a documented
-compatibility/versioning decision before changing the baseline contract.
+No DLL baseline is committed or uploaded. The candidate must include the exact receiving base; if the base changes, reconcile and requalify. A synthetic compatible pair and a removed-public-member negative control verify the task actually runs. Intentional breaking changes require a separately reviewed compatibility decision, not automatic rebaselining or suppression.
