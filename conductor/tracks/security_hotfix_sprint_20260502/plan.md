@@ -49,3 +49,11 @@ Each phase: Analyze → Implement → Verify → Auto-Review → Proceed.
 
 ## Rollback
 Any phase that fails review: revert the change, fix the issue, re-verify, re-run review. Only proceed on pass.
+
+
+## Dependency receiving prerequisite — 17 December 2026
+
+- [~] Reconcile issue #16 and PR #15 onto the existing receiving master before the authentication/SDK draft stack. The candidate changes only the central Xml floor, the eleven existing project lock files, the read-only lock qualification workflow and this plan. Authentication source, SDK selection files, audit settings and the existing explicitly unlocked TestSuite policy retain their receiving-base contents.
+- [x] Independently read back the historical native lock qualification at `a91f134731e46e622272fb8c1c65b15190755a17`, run [47114744933](https://github.com/edithatogo/pacx/actions/runs/47114744933), job `144282587127`. All eleven hosted lock snapshots (626,245 bytes) match the committed source byte for byte, including Git blob and SHA-256 identities. Xml and Pkcs resolve to 10.0.13 in both framework graphs; no package integrity hash was synthesized or changed by this reconciliation.
+- [ ] Qualify the new receiving candidate with genuine restore and byte-identical locked replay against the unchanged receiving source graph. Keep all applicable current-head Actions, review and merge-queue requirements. Historical proof does not establish a new receiving pass.
+- [ ] Receive the dependency prerequisite, then reconcile PR #12 and the retained draft stack #13–#21 with the new master and complete their separate authentication, SDK, API and integration validation. No tenant operation, native export or release is authorized by this dependency receipt.
